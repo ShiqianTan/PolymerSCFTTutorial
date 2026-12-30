@@ -163,4 +163,4 @@ Yong, D., & Kim, J. U. (2025). [Dynamic programming for chain propagator computa
 - `"polymer" "pseudospectral" "Anderson mixing" stability gyroid correction`
 - `"PSCF" modified diffusion equations examples`、`polymerfts branched chain propagator`
 
-选入能回答具体学习问题、可查证来源的理论论文、评述、教材和官方示例。排除与高分子无关的量子化学 SCF、来源不明的转载及重复版本。部分条目只核对了摘要或出版信息，导读不代表逐篇全文评审。Fortran PSCF 的实测范围见[第 9 章](09-pscf.md)，其他外部求解器仅核对资料。以连续高斯链和中性熔体为主，对格点 SCF、半柔性链、电解质及动力学未做系统检索。资料检索、整理和导读写作有 AI 辅助，正式引用前应核对所用版本及勘误。
+选入能回答具体学习问题、可查证来源的理论论文、评述、教材和官方示例。排除与高分子无关的量子化学 SCF、来源不明的转载及重复版本。部分条目只核对了摘要或出版信息，导读不代表逐篇全文评审。Fortran PSCF 与 PSCF++ 的实测范围见[第 9 章](09-pscf.md)和[第 10 章](10-pscfpp.md)，其他外部求解器仅核对资料。以连续高斯链和中性熔体为主，对格点 SCF、半柔性链、电解质及动力学未做系统检索。资料检索、整理和导读写作有 AI 辅助，正式引用前应核对所用版本及勘误。

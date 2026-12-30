@@ -1,4 +1,4 @@
-[← 多维求解器](07-multidimensional.md) · [首页](../README.md) · 08 / 09 · [下一章　PSCF 对照 →](09-pscf.md)
+[← 多维求解器](07-multidimensional.md) · [首页](../README.md) · 08 / 10 · [下一章　PSCF 对照 →](09-pscf.md)
 
 # 08　如何计算二嵌段相图
 

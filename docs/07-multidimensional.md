@@ -1,4 +1,4 @@
-[← 层状实验](06-lab.md) · [首页](../README.md) · 07 / 09 · [下一章　相图 →](08-phase-diagram.md)
+[← 层状实验](06-lab.md) · [首页](../README.md) · 07 / 10 · [下一章　相图 →](08-phase-diagram.md)
 
 # 07　从一条密度曲线到柱、球和双 Gyroid
 

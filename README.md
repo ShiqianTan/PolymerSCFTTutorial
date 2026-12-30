@@ -1,6 +1,6 @@
 # PolymerSCFTTutorial
 
-**高分子自洽场理论中文自学教程**　[五张图入门](docs/visual-guide.md) · [软件和工具选型](docs/tools.md) · [跑通 PSCF](docs/09-pscf.md) · [论文导读](docs/reading.md)
+**高分子自洽场理论中文自学教程**　[五张图入门](docs/visual-guide.md) · [软件和工具选型](docs/tools.md) · [Fortran PSCF](docs/09-pscf.md) · [PSCF++ 胶束](docs/10-pscfpp.md) · [论文导读](docs/reading.md)
 
 ## PSCF 可以用来做什么？
 
@@ -19,9 +19,9 @@
 | 改变嵌段比例或不相容程度，结构何时改变？ | 分别跟踪各个有序解，用自由能交叉估计相界 | [相图教程](docs/08-phase-diagram.md) · [PSCF 扫描数据](data/pscf/matched.csv) · [Matsen 与 Bates 1996](https://doi.org/10.1021/ma951138i) |
 | 加入选择性溶剂后，溶剂主要在哪里？ | 读取 A、B、溶剂的局部体积分数，检查溶剂富集和界面分布 | [官方溶液输入](https://github.com/dmorse/pscf-examples/tree/a67286bb2a839755980552b0188553c5d4bb0d02/solution/lam) · [浓度剖面](data/pscf/comparison.png) |
 | 三嵌段能形成哪些复杂晶格？ | 用不同空间群试算交替柱、CsCl、NaCl、Fddd 等结构 | [ABC 算例](https://github.com/dmorse/pscf-examples/tree/a67286bb2a839755980552b0188553c5d4bb0d02/triblock) · [结果分析](docs/09-pscf.md) |
-| 单个胶束的核和冠如何分布？ | C++ 版的一维程序可在球或柱对称条件下计算径向密度 | [官方程序说明](https://dmorse.github.io/pscfpp-man/about_programs_page.html) · [胶束模型与积分练习](docs/extensions.md) |
+| 单个胶束的核和冠如何分布？ | C++ 版的一维程序可在球或柱对称条件下计算径向密度 | [球形和柱形胶束实操](docs/10-pscfpp.md) · [分段密度](data/pscfpp/profiles.png) · [浓度扫描](data/pscfpp/sweeps.png) |
 
-前五项在本仓库有实际结果。胶束一项提供模型和软件入口。这里的 SCFT 迭代不对应真实时间，无法据此预测组装速度。收敛也只证明找到了一个自洽解。想复现已有结果请走[旧版 Fortran 路线](docs/09-pscf.md)，想选新项目的 CPU 或 GPU 程序请看[工具指南](docs/tools.md)。
+六项都附有实际计算结果。这里的 SCFT 迭代不对应真实时间，无法据此预测组装速度。收敛也只证明找到了一个自洽解。复现官方输入可分别查看[旧版 Fortran PSCF](docs/09-pscf.md) 与[新版 PSCF++](docs/10-pscfpp.md)。
 
 ## 怎样开始
 
@@ -60,6 +60,7 @@
 | [07　二维与三维 Python 求解器](docs/07-multidimensional.md) | [多维求解](examples/scft_nd.py) · [密度与连通性](examples/morphology.py) · [三组场文件](data/fields/) | 如何选晶胞和初场，怎样确认双网络贯穿三个方向？ |
 | [08　用自由能计算相图](docs/08-phase-diagram.md) | [周期优化与扫描](examples/phase_scan.py) · [二分法找相界](examples/boundary.py) · [76 点初扫](data/scan/phases.csv) · [11 点加密](data/refined/phases.csv) | 哪一相更稳定，哪些相界仍需加密？ |
 | [09　Fortran PSCF 实操](docs/09-pscf.md) | [构建环境](pscf/build.sh) · [24 份官方输入的结果](data/pscf/upstream.csv) · [跨程序复核](data/pscf/crosscheck.csv) · [日志与原始场 ZIP](data/pscf/results.zip) | 如何跑通上游例子，怎样让两套软件的能量和长度可比？ |
+| [10　PSCF++ 胶束与周期相](docs/10-pscfpp.md) | [CPU 构建](pscfpp/build.sh) · [18 个任务](pscfpp/run.py) · [402 个扫描点](data/pscfpp/sweeps.csv) · [跨版本对照](data/pscfpp/matched.csv) | 如何识别冠层、区分盒内浓度和均相参考浓度，怎样与旧版核对四相自由能？ |
 
 安装下文的依赖后，可从仓库根目录执行：
 
@@ -78,9 +79,22 @@ python3 examples/explore.py
 
 图 A 的叉号表示搜索不完整，空心外圈表示已找到的前两名每链能差小于 0.001。图 B 是 $X=\chi N=20$ 的加密扫描。以 $f=0.36$ 为例，[PSCF 和 Python 的结果](docs/09-pscf.md)都给出 G、HEX、LAM、BCC 的自由能从低到高依次排列。
 
+## PSCF++ 实验　球形与柱形胶束
+
+![球形胶束的中心截面、柱形胶束的轴向截面与三种链段的径向体积分数](data/pscfpp/profiles.png)
+
+在 B 均聚物中加入 AB 二嵌段。左侧截面由径向解按对称性重建。右侧把与 A 相连的 B 嵌段（橙色）和游离的 B 均聚物（蓝色）分开，才看得清冠层。两组官方输入的平均浓度不同，不能直接用它们判断球和柱谁更稳定。
+
+[第 10 章](docs/10-pscfpp.md)从构建、输入和迭代讲到过剩巨势、网格误差与两条浓度曲线。另用相同条件下的四种周期相[对照新旧版本](data/pscfpp/compare.png)。安装 Python 依赖后，无需编译即可从[输入与结果归档](data/pscfpp/results.zip)重新生成表格和图片。
+
+```bash
+python3 pscfpp/report.py --raw data/pscfpp/results.zip --out output/replay
+python3 pscfpp/plot.py --data output/replay
+```
+
 ## 在本地复现
 
-建议使用 Python 3.9 或更新版本。求解只需 NumPy，重画图片还需 Matplotlib。已下载仓库时直接从创建虚拟环境开始。
+建议使用 Python 3.9 或更新版本。自编 Python 求解器只需 NumPy，重画图片还需 Matplotlib。已下载仓库时直接从创建虚拟环境开始。
 
 ```bash
 git clone https://github.com/ShiqianTan/PolymerSCFTTutorial.git
@@ -125,6 +139,6 @@ python3 examples/figures.py
 
 ## 范围与来源
 
-主线采用不可压缩、等统计段长、等段体积的柔性 AB 二嵌段熔体。Python 求解器比较 DIS、LAM、HEX、BCC 和双 Gyroid，在给定候选相和晶胞限制下作图。PSCF 实验另外覆盖三嵌段和选择性溶剂。这里没有执行热涨落采样。求解器的迭代次数没有动力学含义，找到一个自洽解也不能保证它是所有形貌中的平衡态。
+主线采用不可压缩、等统计段长、等段体积的柔性 AB 二嵌段熔体。Python 求解器比较 DIS、LAM、HEX、BCC 和双 Gyroid，在给定候选相和晶胞限制下作图。PSCF 实验另外覆盖三嵌段、选择性溶剂与 B 均聚物介质中的胶束。这里没有执行热涨落采样。求解器的迭代次数没有动力学含义，找到一个自洽解也不能保证它是所有形貌中的平衡态。
 
 推荐把 [Matsen 的高斯链模型综述](https://doi.org/10.1088/0953-8984/14/2/201)、[Leibler 的失稳理论](https://doi.org/10.1021/ma60078a047) 和 [PSCF 理论手册](https://pscf.readthedocs.io/en/latest/theory.html) 放在手边。正文标出对应来源，原文通过出版页、开放稿或作者站点访问。[导读末尾](docs/reading.md)说明检索范围与限制。[书目](references.bib)收录 19 条正式出版记录。教程与代码有 AI 辅助编写，[首页概念插画](figures/guide/README.md)由 imagegen 生成，数值图由本仓库程序绘制。

@@ -1,4 +1,4 @@
-[← 相图计算](08-phase-diagram.md) · [首页](../README.md) · 09 / 09 · [资料导读](reading.md) · [软件与工具](tools.md)
+[← 相图计算](08-phase-diagram.md) · [首页](../README.md) · 09 / 10 · [下一章　PSCF++ 胶束 →](10-pscfpp.md) · [资料导读](reading.md) · [软件与工具](tools.md)
 
 # 09　从源码跑通 PSCF，并用它复核 Python 结果
 
@@ -175,3 +175,5 @@ python3 pscf/report.py
 上游 `diblock/analyze/compare.py` 是 Python 2 后处理脚本。本教程用 Python 3 读取实际摘要，避免依赖旧模块，没有执行该 Python 2 脚本。[ZIP](../data/pscf/results.zip) 中 `upstream/`、`matched/` 和 `refine/` 分别保留本次成功计算的日志、退出码及输出。原始输入和上游源码由构建脚本按固定提交取回。二进制文件依赖平台，不放入 Git。
 
 **练习。** 从 `matched.csv` 算出 $X=16$ 的 $F_G-F_{\rm HEX}$，再对两种形貌都加密。检查结论能否维持，并比较“最大场残差”和“自由能差随网格的变化”哪个更能限制相界精度。
+
+[下一章](10-pscfpp.md)用新版独立初场重算此处的四相对照，并用径向程序求解球形与柱形胶束。

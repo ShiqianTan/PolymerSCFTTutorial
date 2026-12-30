@@ -4,7 +4,7 @@
 
 先选物理问题，再选求解器。想比较体相的层状、柱状和球状结构，通常需要周期晶胞。想计算单个球形胶束的径向密度，可以先做球对称的一维计算。两者看起来都有“球”，边界条件和自由能比较方式却不同。
 
-**验证范围。** 本教程实际运行了自编 Python 求解器、旧版 Fortran PSCF、官方 `pscf-examples` 及本仓库的分析工具。其他项目依据作者仓库、论文或官方文档整理，未在本机逐一编译测试。表中链接分别指向项目或对应功能说明，安装前请核对所用版本和许可。
+**验证范围。** 本教程实际运行了自编 Python 求解器、旧版 Fortran PSCF、官方 `pscf-examples`、[新版 PSCF++ 的两个 CPU 程序](10-pscfpp.md)及本仓库的分析工具。其他项目依据作者仓库、论文或官方文档整理，未在本机逐一编译测试。表中链接分别指向项目或对应功能说明，安装前请核对所用版本和许可。
 
 ## 1　按任务选择入口
 
@@ -13,7 +13,7 @@
 | 用最少的代码理解自洽迭代 | [一维 Python](../examples/lamella.py) · [传播子滑块](../examples/guide.py) | 固定同一晶胞，比较均匀初场和余弦初场 |
 | 复现本教程的 96 个 PSCF 状态 | [Fortran 构建和运行](09-pscf.md) · [原始结果](../data/pscf/results.zip) | 单点 `diblock/lam/iterate` 的胞长和自由能差 |
 | 开始新的周期相研究 | [PSCF C++/CUDA](https://github.com/dmorse/pscfpp) · [随附算例](https://github.com/dmorse/pscfpp/tree/master/examples) | 先在 CPU 上核对 LAM，再决定是否需要 GPU |
-| 算单个胶束、平面或曲面界面 | [PSCF 一维程序](https://dmorse.github.io/pscfpp-man/about_programs_page.html) · [球形积分练习](extensions.md) | 几何权重、外边界条件、参考体相 |
+| 算单个胶束、平面或曲面界面 | [PSCF 一维程序](https://dmorse.github.io/pscfpp-man/about_programs_page.html) · [球形与柱形胶束实测](10-pscfpp.md) · [球形积分练习](extensions.md) | 几何权重、外边界条件、参考体相 |
 | 比较支化链模型或场涨落 | [polymerfts](https://github.com/yongdd/polymerfts) · [支化传播子理论](https://dmorse.github.io/pscfpp-man/scft_propagator_page.html) | 先复现确定性 SCFT，再开启采样 |
 | 看三维密度或检查网络 | [交互查看器](../examples/explore.py) · [周期连通性](../examples/morphology.py) | 改变等值面阈值，检查网络是否仍贯穿三个方向 |
 
@@ -26,6 +26,8 @@
 - 本仓库的 [run.py](../pscf/run.py)、[matched.py](../pscf/matched.py)、[refine.py](../pscf/refine.py) 和 [report.py](../pscf/report.py) 依次做批量执行、对齐四种形貌、加密 G、核验与制表。`report.py` 针对本批单聚合物正则系综输入，换用多种聚合物时需改写零模检查和字段解析。
 
 ### 用 C++/CUDA 版开展新计算
+
+[第 10 章](10-pscfpp.md)提供固定版本的[编译脚本](../pscfpp/build.sh)、[批量算例](../pscfpp/run.py)和[结果归档](../data/pscfpp/results.zip)。CPU 路线已在 Apple Silicon 上验证。
 
 [dmorse/pscfpp](https://github.com/dmorse/pscfpp) 也是 PSCF 软件家族的一部分。本教程简称 PSCF++。它与上面的 Fortran 版本共用很多物理概念，文件和命令要按各自版本准备。
 
