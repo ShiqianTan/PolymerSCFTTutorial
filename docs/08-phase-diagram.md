@@ -1,4 +1,4 @@
-[← 多维求解器](07-multidimensional.md) · [首页](../README.md) · 08 / 10 · [下一章　PSCF 对照 →](09-pscf.md)
+[← 多维求解器](07-multidimensional.md) · [首页](../README.md) · 08 / 11 · [下一章　PSCF 对照 →](09-pscf.md)
 
 # 08　如何计算二嵌段相图
 
@@ -122,3 +122,5 @@ python3 examples/boundary.py --n 32 --ns 400 --lo 19 --hi 19.05 --out output/bou
 3. 检查额外结构、晶胞畸变和超胞扰动。[Matsen 与 Bates](https://doi.org/10.1021/ma951138i) 考察了包括密堆积球相在内的更多结构。[Ranjan 等](https://arxiv.org/abs/0710.5551) 讨论了超出原胞限制的稳定性检验。
 4. 纯 AB 中 $f$ 是链架构参数。若体系有多种分子，能在共存相间分配，固定总体组成时还要进行公切线或公切面构造，不能只取各均匀组成下的最低值。
 5. 用独立实现复核能差。下一章将实际运行 [Fortran PSCF](09-pscf.md)，统一单位和模型，再和这里的结果对照。
+
+[第 11 章](11-cmc.md)把单一熔体的候选相比较扩展到 AB/B 混合物，并用浓度方向的自由能下凸包检查分相风险。

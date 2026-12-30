@@ -1,4 +1,4 @@
-[← 数值算法](05-numerics.md) · [首页](../README.md) · 06 / 10 · [下一章　多维求解 →](07-multidimensional.md) · [练习](exercises.md)
+[← 数值算法](05-numerics.md) · [首页](../README.md) · 06 / 11 · [下一章　多维求解 →](07-multidimensional.md) · [练习](exercises.md)
 
 # 06　用自由能选择一个层状周期
 

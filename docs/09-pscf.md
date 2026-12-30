@@ -1,4 +1,4 @@
-[← 相图计算](08-phase-diagram.md) · [首页](../README.md) · 09 / 10 · [下一章　PSCF++ 胶束 →](10-pscfpp.md) · [资料导读](reading.md) · [软件与工具](tools.md)
+[← 相图计算](08-phase-diagram.md) · [首页](../README.md) · 09 / 11 · [下一章　PSCF++ 胶束 →](10-pscfpp.md) · [资料导读](reading.md) · [软件与工具](tools.md)
 
 # 09　从源码跑通 PSCF，并用它复核 Python 结果
 

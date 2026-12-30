@@ -1,6 +1,6 @@
 # PolymerSCFTTutorial
 
-**高分子自洽场理论中文自学教程**　[五张图入门](docs/visual-guide.md) · [软件和工具选型](docs/tools.md) · [Fortran PSCF](docs/09-pscf.md) · [PSCF++ 胶束](docs/10-pscfpp.md) · [论文导读](docs/reading.md)
+**高分子自洽场理论中文自学教程**　[五张图入门](docs/visual-guide.md) · [软件和工具选型](docs/tools.md) · [Fortran PSCF](docs/09-pscf.md) · [PSCF++ 胶束](docs/10-pscfpp.md) · [CMC 与形貌相图](docs/11-cmc.md) · [论文导读](docs/reading.md)
 
 ## PSCF 可以用来做什么？
 
@@ -20,8 +20,9 @@
 | 加入选择性溶剂后，溶剂主要在哪里？ | 读取 A、B、溶剂的局部体积分数，检查溶剂富集和界面分布 | [官方溶液输入](https://github.com/dmorse/pscf-examples/tree/a67286bb2a839755980552b0188553c5d4bb0d02/solution/lam) · [浓度剖面](data/pscf/comparison.png) |
 | 三嵌段能形成哪些复杂晶格？ | 用不同空间群试算交替柱、CsCl、NaCl、Fddd 等结构 | [ABC 算例](https://github.com/dmorse/pscf-examples/tree/a67286bb2a839755980552b0188553c5d4bb0d02/triblock) · [结果分析](docs/09-pscf.md) |
 | 单个胶束的核和冠如何分布？ | C++ 版的一维程序可在球或柱对称条件下计算径向密度 | [球形和柱形胶束实操](docs/10-pscfpp.md) · [分段密度](data/pscfpp/profiles.png) · [浓度扫描](data/pscfpp/sweeps.png) |
+| 胶束何时形成，浓度升高后哪种形貌更有利？ | 在同化学势下找过剩巨势零点，再在给定总浓度下比较优化后的球、柱、层自由能密度 | [CMC 收敛实验](docs/11-cmc.md) · [形貌图](data/cmc/phase_map.png) · [形貌比较论文](https://arxiv.org/abs/0903.4449) |
 
-六项都附有实际计算结果。这里的 SCFT 迭代不对应真实时间，无法据此预测组装速度。收敛也只证明找到了一个自洽解。复现官方输入可分别查看[旧版 Fortran PSCF](docs/09-pscf.md) 与[新版 PSCF++](docs/10-pscfpp.md)。
+以上问题都附有实际计算结果。这里的 SCFT 迭代不对应真实时间，无法据此预测组装速度。收敛也只证明找到了一个自洽解。复现官方输入可分别查看[旧版 Fortran PSCF](docs/09-pscf.md) 与[新版 PSCF++](docs/10-pscfpp.md)。
 
 ## 怎样开始
 
@@ -61,6 +62,7 @@
 | [08　用自由能计算相图](docs/08-phase-diagram.md) | [周期优化与扫描](examples/phase_scan.py) · [二分法找相界](examples/boundary.py) · [76 点初扫](data/scan/phases.csv) · [11 点加密](data/refined/phases.csv) | 哪一相更稳定，哪些相界仍需加密？ |
 | [09　Fortran PSCF 实操](docs/09-pscf.md) | [构建环境](pscf/build.sh) · [24 份官方输入的结果](data/pscf/upstream.csv) · [跨程序复核](data/pscf/crosscheck.csv) · [日志与原始场 ZIP](data/pscf/results.zip) | 如何跑通上游例子，怎样让两套软件的能量和长度可比？ |
 | [10　PSCF++ 胶束与周期相](docs/10-pscfpp.md) | [CPU 构建](pscfpp/build.sh) · [18 个任务](pscfpp/run.py) · [402 个扫描点](data/pscfpp/sweeps.csv) · [跨版本对照](data/pscfpp/matched.csv) | 如何识别冠层、区分盒内浓度和均相参考浓度，怎样与旧版核对四相自由能？ |
+| [11　CMC 与胶束稳定性](docs/11-cmc.md) | [零点搜索](pscfpp/cmc.py) · [胞长优化](pscfpp/phase_cells.py) · [43 组零点](data/cmc/roots.csv) · [102 点形貌图数据](data/cmc/phases.csv) | 怎样把离散误差与物理效应分开，怎样识别可能发生宏观分相的点？ |
 
 安装下文的依赖后，可从仓库根目录执行：
 
@@ -90,6 +92,19 @@ python3 examples/explore.py
 ```bash
 python3 pscfpp/report.py --raw data/pscfpp/results.zip --out output/replay
 python3 pscfpp/plot.py --data output/replay
+```
+
+### 胶束形成阈值和形貌相图
+
+[第 11 章](docs/11-cmc.md)在 $f_A=0.125$、$\chi N=88.5$ 的 AB/B 模型中，按过剩巨势零点估计球形 CMC。对空间和链轮廓分别外推后，均相储库中 AB 的体积分数约为 **0.47063 vol%**。[查看收敛图](data/cmc/convergence.png) · [下载零点与代表性输入](data/cmc/checks.zip)
+
+![球、柱、层的单胞形貌图及总浓度 70% 时的自由能比较](data/cmc/phase_map.png)
+
+图中研究较高的盒内总浓度。每个点都分别优化了三种几何的单胞尺寸。黑圈表示存在能量更低的两态组合，虚线表示单胞交叉。如何判断共存风险，见[下凸包检验](data/cmc/hull.png)。只用已发布数据，即可从仓库根目录复算。
+
+```bash
+python3 pscfpp/cmc_report.py --out output/replay-cmc
+python3 pscfpp/cmc_plot.py --out output/replay-cmc
 ```
 
 ## 在本地复现

@@ -13,7 +13,7 @@
 | 用最少的代码理解自洽迭代 | [一维 Python](../examples/lamella.py) · [传播子滑块](../examples/guide.py) | 固定同一晶胞，比较均匀初场和余弦初场 |
 | 复现本教程的 96 个 PSCF 状态 | [Fortran 构建和运行](09-pscf.md) · [原始结果](../data/pscf/results.zip) | 单点 `diblock/lam/iterate` 的胞长和自由能差 |
 | 开始新的周期相研究 | [PSCF C++/CUDA](https://github.com/dmorse/pscfpp) · [随附算例](https://github.com/dmorse/pscfpp/tree/master/examples) | 先在 CPU 上核对 LAM，再决定是否需要 GPU |
-| 算单个胶束、平面或曲面界面 | [PSCF 一维程序](https://dmorse.github.io/pscfpp-man/about_programs_page.html) · [球形与柱形胶束实测](10-pscfpp.md) · [球形积分练习](extensions.md) | 几何权重、外边界条件、参考体相 |
+| 算单个胶束、平面或曲面界面 | [PSCF 一维程序](https://dmorse.github.io/pscfpp-man/about_programs_page.html) · [球形与柱形胶束实测](10-pscfpp.md) · [CMC 求根与稳定性](11-cmc.md) · [球形积分练习](extensions.md) | 几何权重、外边界条件、参考体相 |
 | 比较支化链模型或场涨落 | [polymerfts](https://github.com/yongdd/polymerfts) · [支化传播子理论](https://dmorse.github.io/pscfpp-man/scft_propagator_page.html) | 先复现确定性 SCFT，再开启采样 |
 | 看三维密度或检查网络 | [交互查看器](../examples/explore.py) · [周期连通性](../examples/morphology.py) | 改变等值面阈值，检查网络是否仍贯穿三个方向 |
 
