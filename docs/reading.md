@@ -1,6 +1,6 @@
 # SCFT 资料导读
 
-[返回教程](../README.md) · [下载 BibTeX 书目](../references.bib)
+[返回教程](../README.md) · [图解入门](visual-guide.md) · [软件与工具](tools.md) · [下载 BibTeX 书目](../references.bib)
 
 第一次读 SCFT 时，先把一条链放进给定势场，再问谁产生了这个势场。读到相图时再加一个问题，作者排除了哪些其他结构？下列 23 组材料按这三步和后续专题编排。**只读开放材料**也能完成第一轮，依次选 01 → 02 → 04 → 06 → 11 → 15 → 17。编号是阅读顺序，引用时请用书目中的原文。
 
@@ -163,4 +163,4 @@ Yong, D., & Kim, J. U. (2025). [Dynamic programming for chain propagator computa
 - `"polymer" "pseudospectral" "Anderson mixing" stability gyroid correction`
 - `"PSCF" modified diffusion equations examples`、`polymerfts branched chain propagator`
 
-选入能回答具体学习问题、可查证来源的理论论文、评述、教材和官方示例。排除与高分子无关的量子化学 SCF、来源不明的转载及重复版本。部分条目只核对了摘要或出版信息，导读不代表逐篇全文评审，也未运行第三方软件。以连续高斯链和中性熔体为主，对格点 SCF、半柔性链、电解质及动力学未做系统检索。资料检索、整理和导读写作有 AI 辅助，正式引用前应核对所用版本及勘误。
+选入能回答具体学习问题、可查证来源的理论论文、评述、教材和官方示例。排除与高分子无关的量子化学 SCF、来源不明的转载及重复版本。部分条目只核对了摘要或出版信息，导读不代表逐篇全文评审。Fortran PSCF 的实测范围见[第 9 章](09-pscf.md)，其他外部求解器仅核对资料。以连续高斯链和中性熔体为主，对格点 SCF、半柔性链、电解质及动力学未做系统检索。资料检索、整理和导读写作有 AI 辅助，正式引用前应核对所用版本及勘误。

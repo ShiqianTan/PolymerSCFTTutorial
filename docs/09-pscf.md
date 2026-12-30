@@ -1,4 +1,4 @@
-[← 相图计算](08-phase-diagram.md) · [首页](../README.md) · 09 / 09 · [资料导读](reading.md)
+[← 相图计算](08-phase-diagram.md) · [首页](../README.md) · 09 / 09 · [资料导读](reading.md) · [软件与工具](tools.md)
 
 # 09　从源码跑通 PSCF，并用它复核 Python 结果
 
@@ -70,6 +70,10 @@ python3 pscf/report.py
 ## 3　输入与输出怎么读
 
 以 [diblock/lam/iterate/param](https://github.com/dmorse/pscf-examples/blob/a67286bb2a839755980552b0188553c5d4bb0d02/diblock/lam/iterate/param) 为例。逐项对照 [参数手册](https://pscf.readthedocs.io/en/latest/param.html)与[输出摘要](https://pscf.readthedocs.io/en/latest/summary.html)。
+
+![层状单点任务的输入、迭代误差及输出文件](../figures/guide/files.png)
+
+先读中间的收敛曲线，再读右边的热力学量。图中数据取自[运行归档](../data/pscf/results.zip)的层状单点任务。
 
 | 块或文件 | 读什么 | 这次的含义 |
 |---|---|---|

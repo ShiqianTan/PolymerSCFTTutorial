@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 
 
-def propagate(wa, wb, length, ns, f):
-    """Return phi_A, phi_B, Q and all contour cuts <q qdagger>.
+def propagators(wa, wb, length, ns, f):
+    """Return both chain weights at the same contour indices and the junction.
 
     ns is the total number of intervals. Both propagators use the same
     physical contour index, even though one is constructed in reverse.
@@ -31,6 +31,12 @@ def propagate(wa, wb, length, ns, f):
     for i in range(ns-1, -1, -1):
         back[i] = step(back[i+1], i)
 
+    return q, back, na
+
+
+def propagate(wa, wb, length, ns, f):
+    """Return phi_A, phi_B, Q and all contour cuts <q qdagger>."""
+    q, back, na = propagators(wa, wb, length, ns, f)
     Q = q[-1].mean()
     if not np.isfinite(Q) or Q <= 0:
         raise FloatingPointError("invalid Q, reduce the step or refine the grid")

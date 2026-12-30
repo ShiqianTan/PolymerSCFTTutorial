@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from examples.lamella import propagate, solve
+from examples.lamella import propagate, propagators, solve
 from examples.rpa import spinodal, threshold
 
 
@@ -19,6 +19,22 @@ class TheoryChecks(unittest.TestCase):
         np.testing.assert_allclose(cuts, Q)
         np.testing.assert_allclose(a, .4)
         np.testing.assert_allclose(b, .6)
+
+    def test_lamellar_junction(self):
+        sol = solve(length=3.7)
+        q, back, junction = propagators(sol.p-sol.u, sol.p+sol.u, 3.7, 100, .5)
+        self.assertEqual(junction, 50)
+        np.testing.assert_array_equal(q[0], 1.)
+        np.testing.assert_array_equal(back[-1], 1.)
+        # Exchanging A and B translates the symmetric profile by half a period.
+        period = q.shape[1]
+        np.testing.assert_allclose(q, np.roll(back[::-1], period//2, axis=1), atol=1e-7)
+        relative = q*back/q[-1].mean()
+        np.testing.assert_allclose(relative.mean(axis=1), 1., atol=1e-12, rtol=0.)
+        at_centers_and_interface = relative[[25, junction, 75], :][:, [0, period//4, period//2]]
+        np.testing.assert_allclose(at_centers_and_interface,
+                                   [[2.26, .82, .06], [.48, 1.66, .48], [.06, .82, 2.26]],
+                                   atol=.005)
 
     def test_cut_and_gauge(self):
         x = np.arange(32)*2*np.pi/32

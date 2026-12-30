@@ -32,6 +32,10 @@ python3 examples/phase_scan.py --x 20 --f 0.36 --out output/one
 
 这里 $\mathcal F_{\rm DIS}=20\times0.36\times0.64=4.608$。如果只比较 HEX 和 LAM，就会错过 G。若只比较某一个共同盒长，又会让某些结构付出人为拉伸的代价。
 
+![优化单相胞长、比较四种有序相、跟踪 G 与 HEX 能差变号](../figures/guide/selection.png)
+
+图中使用[加密扫描](../data/refined/phases.csv)，与上表的默认扫描精度不同。三个面板各自以 DIS、G、HEX 为能量零点。[跟着图算一次交叉](visual-guide.md)。
+
 ## 2　看一次真实的晶胞搜索
 
 以下数据来自[完整试算记录](../data/scan/trials.csv)中 $X=20,f=0.36$ 的 G 分支。
